@@ -77,3 +77,93 @@ jobs:
             allure-results/
             reports/screenshots/
           retention-days: 14
+
+          report:
+            name: Generate Allure Report
+            needs: tests
+            if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+            runs-on: ubuntu-latest
+
+            steps:
+              - name: Download test results
+                uses: actions/download-artifact@v7
+                with:
+                  pattern: test-results-*
+                  path: downloaded-results
+
+              - name: Setup Java
+                uses: actions/setup-java@v5
+                with:
+                  distribution: temurin
+                  java-version: '21'
+
+              - name: Install Allure CLI
+                run: |
+                  npm install -g allure-commandline@2.46.2
+
+              - name: Generate Allure Report
+                run: |
+                  mkdir -p combined-results
+                  python - <<'PY'
+                  import json
+                  import shutil
+                  from pathlib import Path
+
+                  target = Path("combined-results")
+
+                  for artifact in Path("downloaded-results").iterdir():
+                      platform = artifact.name.removeprefix("test-results-")
+
+                      for file in artifact.rglob("*"):
+                          if not file.is_file():
+                              continue
+
+                          if file.name.endswith("-result.json"):
+                              data = json.loads(file.read_text(encoding="utf-8"))
+                              data["name"] = f'{data["name"]} [{platform}]'
+                              data.setdefault("labels", []).append(
+                                  {"name": "host", "value": platform}
+                              )
+
+                              for key in ("historyId", "testCaseId"):
+                                  if data.get(key):
+                                      data[key] += f"-{platform}"
+
+                              (target / file.name).write_text(
+                                  json.dumps(data), encoding="utf-8"
+                              )
+                          else:
+                              shutil.copy2(file, target / file.name)
+
+                  if not list(target.glob("*-result.json")):
+                      raise SystemExit("No Allure test results found")
+                  PY
+
+                  allure generate combined-results --clean -o allure-report
+
+              - name: Upload Pages artifact
+                uses: actions/upload-pages-artifact@v4
+                with:
+                  path: allure-report
+
+          deploy:
+            name: Publish Allure Report
+            needs: report
+            runs-on: ubuntu-latest
+
+            permissions:
+              pages: write
+              id-token: write
+
+            environment:
+              name: github-pages
+              url: ${{ steps.deployment.outputs.page_url }}
+
+            concurrency:
+              group: github-pages
+              cancel-in-progress: false
+
+            steps:
+              - name: Deploy to GitHub Pages
+                id: deployment
+                uses: actions/deploy-pages@v4
