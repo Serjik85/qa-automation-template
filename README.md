@@ -1,4 +1,5 @@
 # QA Automation Starter Template
+[![QA Automation CI](https://github.com/Serjik85/qa-automation-template/actions/workflows/tests.yml/badge.svg)](https://github.com/Serjik85/qa-automation-template/actions/workflows/tests.yml)
 
 A cross-platform UI test automation framework built with Python, Selenium WebDriver, Pytest, and Allure.
 
@@ -209,3 +210,11 @@ Configure the project's Python interpreter to use the local `.venv` environment 
 2. Clone your new repository.
 3. Install dependencies using uv.
 4. Configure your environment variables
+
+## Platform Compatibility
+
+| Platform | Status |
+|---|---|
+| Windows | Verified locally and in CI |
+| macOS | Verified in CI |
+| Ubuntu | Verified in CI |
