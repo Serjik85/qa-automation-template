@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ruff
+.ruff_cache/
+
+# Allure
+allure-results/
+allure-report/
+
+# Test artifacts
+reports/
+*.log
+
+# IDE
+.idea/*
+!.idea/runConfigurations/
+!.idea/runConfigurations/*.xml
+.vscode/
+
+# Shared PyCharm run configurations
+!.run/
+!.run/*.xml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
