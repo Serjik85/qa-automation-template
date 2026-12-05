@@ -1,5 +1,6 @@
 # QA Automation Starter Template
 [![QA Automation CI](https://github.com/Serjik85/qa-automation-template/actions/workflows/tests.yml/badge.svg)](https://github.com/Serjik85/qa-automation-template/actions/workflows/tests.yml)
+[![Allure Report](https://img.shields.io/badge/Allure-Live_Report-brightgreen)](https://serjik85.github.io/qa-automation-template/)
 
 A cross-platform UI test automation framework built with Python, Selenium WebDriver, Pytest, and Allure.
 
