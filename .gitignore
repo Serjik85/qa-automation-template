@@ -52,3 +52,7 @@ Desktop.ini
 
 # Linux
 *~
+
+# Allure report generation
+downloaded-results/
+combined-results/
