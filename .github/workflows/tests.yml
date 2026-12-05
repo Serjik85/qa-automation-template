@@ -139,6 +139,24 @@ jobs:
               raise SystemExit("No Allure test results found")
           PY
 
+          run_number = int(os.environ["GITHUB_RUN_NUMBER"])
+
+          executor = {
+              "name": "GitHub Actions",
+              "type": "github",
+              "url": f"https://github.com/{repository}",
+              "buildOrder": run_number,
+              "buildName": f"Build #{run_number}",
+              "buildUrl": f"https://github.com/{repository}/actions/runs/{run_id}",
+              "reportName": f"QA Automation Report #{run_number}",
+              "reportUrl": f"https://{owner.lower()}.github.io/{repo}/",
+          }
+
+          Path("combined-results/executor.json").write_text(
+              json.dumps(executor), encoding="utf-8"
+          )
+          PY
+
           allure generate combined-results --clean -o allure-report
 
       - name: Upload Pages artifact
